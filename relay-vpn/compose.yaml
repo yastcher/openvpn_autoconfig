@@ -1,0 +1,26 @@
+services:
+  xray:
+    image: ghcr.io/xtls/xray-core:26.12.22@sha256:79bff179bca033e4ffd65b44ff194561330e1514ebf55a9da44aadd6a195afb7
+    working_dir: /etc/xray
+    environment:
+      XRAY_LOCATION_CERT: /etc/xray
+    command: ["run", "-config", "config.json"]
+    user: "65532:65532"
+    ports:
+      - "${RELAY_PORT:?set server port}:8443/tcp"
+    volumes:
+      - type: bind
+        source: ./state/${RELAY_ROLE:?set entry or exit}
+        target: /etc/xray
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      options:
+        max-size: "1m"
+        max-file: "2"
+    restart: unless-stopped
