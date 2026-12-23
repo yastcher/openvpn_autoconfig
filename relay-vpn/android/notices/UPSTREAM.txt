@@ -1,0 +1,17 @@
+AndroidLibXrayLite: LGPL-3.0, https://github.com/2dust/AndroidLibXrayLite
+Official unmodified libv2ray.aar release: v26.12.11.
+Source: https://github.com/2dust/AndroidLibXrayLite/tree/2588aa7d8eb8879a05ba98f263d13faf4facdaf1
+Go module versions and build recipe: go.mod, go.sum and .github/workflows/main.yml in that tree.
+Xray-core: MPL-2.0, https://github.com/XTLS/Xray-core/tree/676eaf66f8f0
+Go mobile bindings and Go toolchain: https://go.dev/LICENSE (BSD-3-Clause).
+Third-party Go dependencies retain their respective licenses.
+The app links against the unmodified Android library. To rebuild with a modified
+library, build its AAR from source, replace the core_hash in build.sh with your
+own digest, place your AAR at build/libv2ray-v26.12.11.aar, and run build.sh.
+Use your own Android signing key when distributing the result.
+
+Kotlin JVM standard library: Apache-2.0, https://github.com/JetBrains/kotlin/tree/v1.9.25/libraries/stdlib
+The release compiler archive supplies the matching stdlib. No compiler or
+reflection library is shipped in the APK. The original copyright and license
+notices, including those for Google Web Toolkit, Guava and Boost, are included
+under assets/notices/kotlin in the APK.
