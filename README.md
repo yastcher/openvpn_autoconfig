@@ -1,4 +1,4 @@
-# OpenVPN Docker Server
+# OpenVPN Docker Server (and VLess Relay)
 
 [English](#english) | [Русский](#русский)
 
